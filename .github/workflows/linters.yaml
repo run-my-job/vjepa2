@@ -1,28 +1,10 @@
 name: Lint (Common Code)
 
-on:
-  push:
-    branches:
-      - master
-    paths:
-      - 'app/'
-      - 'evals/*.py'
-      - 'src/'
-      - 'tests/'
-  pull_request:
-    branches:
-      - master
-      - 'gh/**'
-    paths:
-      - 'app/'
-      - 'evals/*.py'
-      - 'src/'
-      - 'tests/'
-
+on: push
 jobs:
   run-linters:
     name: Run linters
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
